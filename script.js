@@ -75,6 +75,19 @@ const projects = [
     note: "專案細節不公開，歡迎聯絡我們了解。",
   },
   {
+    name: "專業汽機車改裝品 ERP 系統",
+    type: "Automotive ERP",
+    description: "整合商品、客戶、訂單與帳務管理，並以 AI 輔助進貨單照片匯入。",
+    link: "",
+    tags: ["汽機車改裝品", "ERP 系統", "AI 單據匯入"],
+    media: "assets/projects/optimized/automotive_erp.webp",
+    mediaType: "image",
+    tone: "tone-3",
+    wideImage: true,
+    showCaseLink: false,
+    note: "內部系統不公開，歡迎聯絡我們了解。",
+  },
+  {
     name: "慶鴻精密 企業官方網站",
     type: "Corporate Website",
     description: "代理 Mitutoyo、Siemens 設計應用軟體與工業設計精密加工服務的企業形象官網。",
@@ -249,7 +262,7 @@ function renderProjects() {
       const hasLink = Boolean(project.link);
       const mediaLabel = hasMedia ? `${project.name} 專案預覽圖` : `${project.name} 專案預覽圖（placeholder）`;
       const mediaTone = hasMedia ? "" : project.tone;
-      const cardClass = [project.featured ? "featured" : "", hasMedia ? "has-media" : "", isVideo ? "has-video" : ""]
+      const cardClass = [project.featured ? "featured" : "", hasMedia ? "has-media" : "", isVideo ? "has-video" : "", project.wideImage ? "wide-image" : ""]
         .join(" ")
         .trim();
       const isExternal = hasLink && /^https?:\/\//.test(project.link);
