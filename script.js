@@ -65,14 +65,14 @@ const projects = [
     name: "室內設計專案營運系統",
     type: "Project Operations",
     description: "從報價、施工排程到帳務與驗收，串接室內設計團隊的完整專案流程。",
-    link: "projects/interior-operations/",
+    link: "",
     tags: ["專案管理", "Airtable 整合", "LINE 自動化"],
-    media: "projects/interior-operations/assets/calendar.webp",
+    media: "assets/projects/interior-operations.webp",
     mediaType: "image",
     tone: "tone-3",
     featured: true,
-    showCaseLink: true,
-    caseStudy: true,
+    showCaseLink: false,
+    note: "專案細節不公開，歡迎聯絡我們了解。",
   },
   {
     name: "慶鴻精密 企業官方網站",
@@ -255,9 +255,9 @@ function renderProjects() {
       const isExternal = hasLink && /^https?:\/\//.test(project.link);
       const linkTarget = isExternal ? 'target="_blank" rel="noopener noreferrer"' : "";
       const caseLink = project.showCaseLink && hasLink
-        ? `<a class="project-link" href="${project.link}" ${linkTarget} aria-label="${project.caseStudy ? "閱讀" : "查看"} ${project.name} 專案">${project.caseStudy ? "深入了解案例" : "進入網站"}</a>`
+        ? `<a class="project-link" href="${project.link}" ${linkTarget} aria-label="查看 ${project.name} 專案">進入網站</a>`
         : "";
-      const mockUrl = project.caseStudy ? "CASE STUDY / PROJECT OPERATIONS" : hasLink ? project.link : project.note ? "private project preview" : "video preview";
+      const mockUrl = hasLink ? project.link : project.note ? "private project preview" : "video preview";
       const projectNote = project.note ? `<p class="project-note">${project.note}</p>` : "";
 
       let mediaInner = "<span>Project Preview</span>";
@@ -276,7 +276,6 @@ function renderProjects() {
       return `
       <article class="project-card ${cardClass} reveal" aria-label="${project.name}">
         <div class="project-media">
-          ${project.caseStudy ? `<a class="project-media-link" href="${project.link}" aria-label="閱讀 ${project.name} 完整案例">` : ""}
           <div class="mock-browser" role="img" aria-label="${mediaLabel}">
             <div class="mock-top">
               <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -286,7 +285,6 @@ function renderProjects() {
               ${mediaInner}
             </div>
           </div>
-          ${project.caseStudy ? "</a>" : ""}
         </div>
         <div class="project-content">
           <div class="project-meta">
