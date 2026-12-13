@@ -892,6 +892,10 @@ h1 {
   object-fit: cover;
 }
 
+.project-card.wide-image .mock-canvas {
+  aspect-ratio: 2874 / 1570;
+}
+
 .project-card.has-video .mock-canvas {
   aspect-ratio: 16 / 8.4;
 }
