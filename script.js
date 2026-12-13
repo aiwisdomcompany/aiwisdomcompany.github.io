@@ -62,6 +62,19 @@ const projects = [
     fillMedia: true,
   },
   {
+    name: "專業汽機車改裝品 ERP 系統",
+    type: "Automotive ERP",
+    description: "整合商品、客戶、訂單與帳務管理，並以 AI 輔助進貨單照片匯入。",
+    link: "",
+    tags: ["汽機車改裝品", "ERP 系統", "AI 單據匯入"],
+    media: "assets/projects/optimized/automotive_erp.webp?v=20261213-2",
+    mediaType: "image",
+    tone: "tone-3",
+    imageRatio: "1695 / 928",
+    showCaseLink: false,
+    note: "內部系統不公開，歡迎聯絡我們了解。",
+  },
+  {
     name: "室內設計專案營運系統",
     type: "Project Operations",
     description: "從報價、施工排程到帳務與驗收，串接室內設計團隊的完整專案流程。",
@@ -73,19 +86,6 @@ const projects = [
     featured: true,
     showCaseLink: false,
     note: "專案細節不公開，歡迎聯絡我們了解。",
-  },
-  {
-    name: "專業汽機車改裝品 ERP 系統",
-    type: "Automotive ERP",
-    description: "整合商品、客戶、訂單與帳務管理，並以 AI 輔助進貨單照片匯入。",
-    link: "",
-    tags: ["汽機車改裝品", "ERP 系統", "AI 單據匯入"],
-    media: "assets/projects/optimized/automotive_erp.webp?v=20261213-2",
-    mediaType: "image",
-    tone: "tone-3",
-    wideImage: true,
-    showCaseLink: false,
-    note: "內部系統不公開，歡迎聯絡我們了解。",
   },
   {
     name: "慶鴻精密 企業官方網站",
@@ -154,6 +154,18 @@ const projects = [
     tone: "tone-2",
     featured: false,
     note: "商業保密不公開網站，有興趣了解請聯絡我們。",
+  },
+  {
+    name: "ERP 資安守護精靈",
+    type: "ERP Security",
+    description: "定時將 ERP 資料備份至企業自有設備，加密保存並驗證備份完整性。若資料誤刪或損毀，可選擇先前的版本還原。",
+    link: "",
+    tags: ["本機自動備份", "資料加密", "多版本還原"],
+    media: "assets/projects/optimized/erp_security_guardian.webp",
+    mediaType: "image",
+    imageRatio: "1430 / 954",
+    showCaseLink: false,
+    note: "內部系統不公開，歡迎聯絡我們了解。",
   },
 ];
 
@@ -262,7 +274,8 @@ function renderProjects() {
       const hasLink = Boolean(project.link);
       const mediaLabel = hasMedia ? `${project.name} 專案預覽圖` : `${project.name} 專案預覽圖（placeholder）`;
       const mediaTone = hasMedia ? "" : project.tone;
-      const cardClass = [project.featured ? "featured" : "", hasMedia ? "has-media" : "", isVideo ? "has-video" : "", project.wideImage ? "wide-image" : ""]
+      const ratioStyle = project.imageRatio ? ` style="aspect-ratio: ${project.imageRatio}"` : "";
+      const cardClass = [project.featured ? "featured" : "", hasMedia ? "has-media" : "", isVideo ? "has-video" : ""]
         .join(" ")
         .trim();
       const isExternal = hasLink && /^https?:\/\//.test(project.link);
@@ -294,7 +307,7 @@ function renderProjects() {
               <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <span class="mock-url">${mockUrl}</span>
             </div>
-            <div class="mock-canvas ${mediaTone}">
+            <div class="mock-canvas ${mediaTone}"${ratioStyle}>
               ${mediaInner}
             </div>
           </div>
