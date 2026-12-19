@@ -115,6 +115,42 @@ a {
   gap: 1.2rem;
 }
 
+.header-actions,
+.language-switch {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.header-actions {
+  gap: clamp(0.6rem, 1.6vw, 1.4rem);
+}
+
+.language-switch {
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: #68686a;
+}
+
+.language-switch a {
+  padding: 0.6rem 0.42rem;
+  color: #aaa;
+  transition: color 0.2s ease;
+}
+
+.language-switch [aria-current] {
+  color: #fff;
+  font-weight: 700;
+}
+
+.language-switch a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+html:lang(en) .brand-text strong {
+  letter-spacing: -0.02em;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -337,6 +373,16 @@ h1 {
   font-size: clamp(2.65rem, 4.8vw, 4.4rem);
   line-height: 1.12;
   letter-spacing: -0.035em;
+}
+
+html:lang(en) .hero h1 {
+  max-width: none;
+  font-size: clamp(2.3rem, 3.48vw, 2.75rem);
+}
+
+html:lang(en) :is(h2, h3) {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .hero-slogan {
@@ -1067,6 +1113,7 @@ h1 {
 
 .award-visual img {
   width: 100%;
+  height: auto;
   display: block;
   object-fit: contain;
   background: #121814;
@@ -1325,14 +1372,14 @@ h1 {
   margin: 0;
 }
 
-.reveal {
+.js-reveal .reveal {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.75s ease, transform 0.75s ease;
   will-change: opacity, transform;
 }
 
-.reveal.visible {
+.js-reveal .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1644,6 +1691,16 @@ h3 {
   }
 }
 
+@media (min-width: 761px) and (max-width: 880px) {
+  .topbar-inner, .nav {
+    gap: 0.7rem;
+  }
+
+  .nav a {
+    letter-spacing: 0;
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --container: min(1160px, calc(100% - 1.4rem));
@@ -1683,6 +1740,10 @@ h3 {
 
   .hero h1 {
     font-size: clamp(1.76rem, 8.3vw, 2.32rem);
+  }
+
+  html:lang(en) .hero h1 {
+    font-size: min(8.3vw, 2.32rem);
   }
 
   .hero-slogan {
@@ -1740,6 +1801,41 @@ h3 {
   }
 }
 
+@media (max-width: 460px) {
+  .topbar-inner, .header-actions {
+    gap: 0.38rem;
+  }
+
+  .brand-text strong {
+    font-size: min(4vw, 1.1rem);
+    white-space: nowrap;
+  }
+
+  html:lang(en) .brand-text strong {
+    font-size: min(3.82vw, 1.1rem);
+  }
+
+  .language-switch a {
+    padding-inline: 0.32rem;
+  }
+
+  .topbar .btn-sm {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.64rem;
+  }
+
+  html:lang(en) .hero-actions .btn {
+    font-size: 0.86rem;
+    padding-inline: 0.85rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .topbar .btn-sm {
+    padding-inline: 0.48rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1754,7 +1850,7 @@ h3 {
     scroll-behavior: auto !important;
   }
 
-  .reveal {
+  .js-reveal .reveal {
     opacity: 1;
     transform: none;
   }

@@ -18,6 +18,16 @@ class AIErpFactory extends HTMLElement {
     this._playing = true;
   }
   connectedCallback() {
+    const english = this.ownerDocument.documentElement.lang === "en";
+    const stations = english
+      ? ["Order intake", "Order processing", "Inventory check", "Happy customer"]
+      : ["AI 智慧接單", "流程自動處理", "AI 智慧庫存", "客戶滿意"];
+    const stages = english
+      ? ["AI Intake", "Processing", "Inventory", "Delivery"]
+      : ["AI 接單", "自動化處理", "智慧庫存", "客戶滿意"];
+    const captions = english
+      ? ["CAPTURE", "AUTOMATE", "TRACK STOCK", "FULFILL"]
+      : ["AI ORDER", "AUTOMATION", "SMART STOCK", "DELIVERED"];
     this.shadowRoot.innerHTML = `
 <style>
 :host{display:block;isolation:isolate;width:100%;max-width:960px;--factory-red:#ff385c;--factory-red-bright:#ff6681;--factory-background:#050505;--factory-text:#eff0f4;color:var(--factory-text);font-family:"Noto Sans TC","PingFang TC",ui-sans-serif,system-ui,sans-serif;}
@@ -78,7 +88,7 @@ class AIErpFactory extends HTMLElement {
 @media(max-width:520px){.factory{border-radius:15px}.titlebar{top:1.5%}.brandtag{font-size:8px;letter-spacing:.11em}.live{font-size:8px}.stepbar{margin-left:2%;margin-right:2%}.step{padding:8px 4px}.step .num{font-size:7px}.step .zh{font-size:10px}.step .en{font-size:6px;letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){#bot-body,#bot-head,.bot-eye,#bot-arm-right,#bot-orb,#packing-claw,#mini-scan,#rack-light,#conveyor-belt,#sparkles>g,#order-sheet,.live-dot{animation:none!important}.step,.station .halo,.station .lamp,#success-bubble{transition:none!important}}
 </style>
-<div class="factory" role="img" aria-label="AI ERP 智慧工廠自動化流程動畫">
+<div class="factory" role="img" aria-label="${english ? "AI factory: order intake, automated processing, inventory and delivery" : "AI ERP 智慧工廠自動化流程動畫"}">
   <div class="titlebar"><div class="brandtag"><span class="brandmark"></span>AI ERP · SMART FACTORY</div><div class="live"><span class="live-dot"></span>AUTOMATED WORKFLOW</div></div>
   <svg class="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 630" aria-hidden="true" focusable="false">
     <defs>
@@ -141,7 +151,7 @@ class AIErpFactory extends HTMLElement {
       </g>
       <circle class="lamp" cx="204" cy="150" r="4.1"/>
       <text x="129" y="119" class="svg-label">01 · AI ORDER</text>
-      <text x="130" y="135" class="svg-small">AI 智慧接單</text>
+      <text x="130" y="135" class="svg-small">${stations[0]}</text>
     </g>
 
     <!-- INVENTORY rack -->
@@ -161,7 +171,7 @@ class AIErpFactory extends HTMLElement {
       <circle class="lamp" cx="350" cy="140" r="4"/>
       <path id="rack-light" d="M286 201L335 227" stroke="#f3425c" stroke-width="3" stroke-linecap="round" opacity=".8"/>
       <text x="300" y="87" class="svg-label">02 · AUTOMATION</text>
-      <text x="300" y="103" class="svg-small">流程自動處理</text>
+      <text x="300" y="103" class="svg-small">${stations[1]}</text>
     </g>
 
     <!-- Packing robotic arm module -->
@@ -184,7 +194,7 @@ class AIErpFactory extends HTMLElement {
       <g id="packing-claw"><path d="M645 280L658 288L672 280M645 280L641 293M672 280L676 293" stroke="#ff6073" stroke-width="5" stroke-linecap="round" fill="none"/></g>
       <circle class="lamp" cx="609" cy="258" r="4"/>
       <text x="545" y="142" class="svg-label">03 · SMART STOCK</text>
-      <text x="545" y="158" class="svg-small">AI 智慧庫存</text>
+      <text x="545" y="158" class="svg-small">${stations[2]}</text>
       <g id="mini-scan"><path d="M641 295L673 301" stroke="#ff3c55" stroke-width="3" filter="url(#neon)" opacity=".55"/></g>
     </g>
 
@@ -209,7 +219,7 @@ class AIErpFactory extends HTMLElement {
       </g>
       <circle class="lamp" cx="753" cy="350" r="4"/>
       <text x="706" y="252" class="svg-label">04 · DELIVERED</text>
-      <text x="706" y="268" class="svg-small">客戶滿意</text>
+      <text x="706" y="268" class="svg-small">${stations[3]}</text>
     </g>
 
     <!-- Conveyor: the solid rail, 3D depth and running belt -->
@@ -278,10 +288,12 @@ class AIErpFactory extends HTMLElement {
     <text x="449" y="558" text-anchor="middle" font-size="10" fill="#ee5570" font-weight="800" letter-spacing="4" transform="rotate(27 449 558)">AI-POWERED OPERATIONS</text>
   </svg>
   <div class="stepbar">
-    <div class="step active" data-step="0"><span class="num">STAGE 01</span><span class="zh">AI 接單</span><span class="en">AI ORDER</span></div>
-    <div class="step" data-step="1"><span class="num">STAGE 02</span><span class="zh">自動化處理</span><span class="en">AUTOMATION</span></div>
-    <div class="step" data-step="2"><span class="num">STAGE 03</span><span class="zh">智慧庫存</span><span class="en">SMART STOCK</span></div>
-    <div class="step" data-step="3"><span class="num">STAGE 04</span><span class="zh">客戶滿意</span><span class="en">DELIVERED</span></div>
+    ${stages.map((label, i) => `
+      <div class="step${i === 0 ? " active" : ""}" data-step="${i}">
+        <span class="num">STAGE 0${i + 1}</span>
+        <span class="zh">${label}</span>
+        <span class="en">${captions[i]}</span>
+      </div>`).join("")}
   </div>
 </div>`;
     this._steps = [...this.shadowRoot.querySelectorAll('.step')];
